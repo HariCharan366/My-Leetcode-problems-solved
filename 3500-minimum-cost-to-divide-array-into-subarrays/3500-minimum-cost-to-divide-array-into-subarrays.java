@@ -1,50 +1,32 @@
 class Solution {
     public long minimumCost(int[] nums, int[] cost, int k) {
-        int len = nums.length;
-        long[] valPrefix = new long[len + 1];
-        long[] wtPrefix = new long[len + 1];
-        for (int idx = 0; idx < len; idx++) {
-            valPrefix[idx + 1] = valPrefix[idx] + nums[idx];
-            wtPrefix[idx + 1] = wtPrefix[idx] + cost[idx];
+        int count = nums.length;
+        long[] sumValues = new long[count];
+        sumValues[0] = nums[0];
+        for (int pos = 1; pos < count; pos++) {
+            sumValues[pos] = sumValues[pos - 1] + nums[pos];
         }
 
-        long[] minTotal = new long[len + 1];
-        int[] hull = new int[len + 1];
-        int head = 0;
-        int tail = 0;
-        hull[tail++] = 0;
-
-        long shiftBase = (long) k * wtPrefix[len];
-
-        for (int end = 1; end <= len; end++) {
-            long queryX = valPrefix[end] + k;
-            while (tail - head >= 2) {
-                int first = hull[head];
-                int second = hull[head + 1];
-                if ((wtPrefix[second] - wtPrefix[first]) * queryX >= minTotal[second] - minTotal[first]) {
-                    head++;
-                } else {
-                    break;
-                }
-            }
-
-            int bestCut = hull[head];
-            minTotal[end] = valPrefix[end] * wtPrefix[end] + shiftBase + minTotal[bestCut] - wtPrefix[bestCut] * queryX;
-
-            while (tail - head >= 2) {
-                int p1 = hull[tail - 2];
-                int p2 = hull[tail - 1];
-                long lhs = (minTotal[end] - minTotal[p2]) * (wtPrefix[p2] - wtPrefix[p1]);
-                long rhs = (minTotal[p2] - minTotal[p1]) * (wtPrefix[end] - wtPrefix[p2]);
-                if (lhs <= rhs) {
-                    tail--;
-                } else {
-                    break;
-                }
-            }
-            hull[tail++] = end;
+        long[] tailWeights = new long[count + 1];
+        for (int pos = count - 1; pos >= 0; pos--) {
+            tailWeights[pos] = tailWeights[pos + 1] + cost[pos];
         }
 
-        return minTotal[len];
+        long[] memo = new long[count + 1];
+        long factor = k;
+
+        for (int start = count - 1; start >= 0; start--) {
+            long startWeight = tailWeights[start];
+            long lowest = Long.MAX_VALUE;
+            for (int finish = start; finish < count; finish++) {
+                long candidate = sumValues[finish] * (startWeight - tailWeights[finish + 1]) + memo[finish + 1];
+                if (candidate < lowest) {
+                    lowest = candidate;
+                }
+            }
+            memo[start] = lowest + factor * startWeight;
+        }
+
+        return memo[0];
     }
 }
