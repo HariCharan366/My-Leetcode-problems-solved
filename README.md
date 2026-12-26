@@ -7,6 +7,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1961-check-if-string-is-a-prefix-of-array](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/1961-check-if-string-is-a-prefix-of-array) |
 | [2104-sum-of-subarray-ranges](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/2104-sum-of-subarray-ranges) |
 | [3500-minimum-cost-to-divide-array-into-subarrays](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/3500-minimum-cost-to-divide-array-into-subarrays) |
+| [3842-toggle-light-bulbs](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/3842-toggle-light-bulbs) |
 | [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
 ## Enumeration
 |  |
@@ -50,6 +51,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [2262-total-appeal-of-a-string](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/2262-total-appeal-of-a-string) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
+| [3842-toggle-light-bulbs](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/3842-toggle-light-bulbs) |
 ## Greedy
 |  |
 | ------- |
@@ -58,6 +60,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
+| [3842-toggle-light-bulbs](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/3842-toggle-light-bulbs) |
 ## Counting
 |  |
 | ------- |
@@ -83,4 +86,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0672-bulb-switcher-ii](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/0672-bulb-switcher-ii) |
+## Simulation
+|  |
+| ------- |
+| [3842-toggle-light-bulbs](https://github.com/HariCharan366/My-Leetcode-problems-solved/tree/master/3842-toggle-light-bulbs) |
 <!---LeetCode Topics End-->
